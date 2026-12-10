@@ -71,16 +71,13 @@ class DeprecationMiddlewareTest extends TestCase
             }
         };
 
-        $routeResult           = $this->createStub(RouteResult::class);
-        $route                 = $this->createStub(Route::class);
         $lazyLoadingMiddleware = new LazyLoadingMiddleware(
             $this->createStub(MiddlewareContainer::class),
             $handler::class,
         );
 
-        $route->method('getMiddleware')->willReturn($lazyLoadingMiddleware);
-        $routeResult->method('isFailure')->willReturn(false);
-        $routeResult->method('getMatchedRoute')->willReturn($route);
+        $route       = new Route('/test', $lazyLoadingMiddleware, [RequestMethodInterface::METHOD_GET]);
+        $routeResult = RouteResult::fromRoute($route);
         $this->request->method('getAttribute')->willReturn($routeResult);
         $this->request->method('getMethod')->willReturn(RequestMethodInterface::METHOD_GET);
         $this->handler->method('handle')->willReturn($this->response);
@@ -125,9 +122,6 @@ class DeprecationMiddlewareTest extends TestCase
             }
         };
 
-        $routeResult = $this->createStub(RouteResult::class);
-        $route       = $this->createStub(Route::class);
-
         $lazyLoadingMiddleware = new LazyLoadingMiddleware(
             $this->createStub(MiddlewareContainer::class),
             $middleware::class
@@ -142,9 +136,8 @@ class DeprecationMiddlewareTest extends TestCase
         $middlewarePipeline->pipe($lazyLoadingMiddleware);
         $middlewarePipeline->pipe($lazyLoadingMiddlewareHandler);
 
-        $route->method('getMiddleware')->willReturn($middlewarePipeline);
-        $routeResult->method('isFailure')->willReturn(false);
-        $routeResult->method('getMatchedRoute')->willReturn($route);
+        $route       = new Route('/test', $middlewarePipeline, [RequestMethodInterface::METHOD_GET]);
+        $routeResult = RouteResult::fromRoute($route);
         $this->request->method('getAttribute')->willReturn($routeResult);
         $this->request->method('getMethod')->willReturn(RequestMethodInterface::METHOD_GET);
         $this->handler->method('handle')->willReturn($this->response);
@@ -174,16 +167,13 @@ class DeprecationMiddlewareTest extends TestCase
             }
         };
 
-        $routeResult           = $this->createStub(RouteResult::class);
-        $route                 = $this->createStub(Route::class);
         $lazyLoadingMiddleware = new LazyLoadingMiddleware(
             $this->createStub(MiddlewareContainer::class),
             $handler::class,
         );
 
-        $route->method('getMiddleware')->willReturn($lazyLoadingMiddleware);
-        $routeResult->method('isFailure')->willReturn(false);
-        $routeResult->method('getMatchedRoute')->willReturn($route);
+        $route       = new Route('/test', $lazyLoadingMiddleware, [RequestMethodInterface::METHOD_GET]);
+        $routeResult = RouteResult::fromRoute($route);
         $this->request->method('getAttribute')->willReturn($routeResult);
         $this->request->method('getMethod')->willReturn(RequestMethodInterface::METHOD_GET);
         $this->handler->method('handle')->willReturn($this->response);
@@ -213,16 +203,13 @@ class DeprecationMiddlewareTest extends TestCase
             }
         };
 
-        $routeResult           = $this->createStub(RouteResult::class);
-        $route                 = $this->createStub(Route::class);
         $lazyLoadingMiddleware = new LazyLoadingMiddleware(
             $this->createStub(MiddlewareContainer::class),
             $handler::class,
         );
 
-        $route->method('getMiddleware')->willReturn($lazyLoadingMiddleware);
-        $routeResult->method('isFailure')->willReturn(false);
-        $routeResult->method('getMatchedRoute')->willReturn($route);
+        $route       = new Route('/test', $lazyLoadingMiddleware, [RequestMethodInterface::METHOD_GET]);
+        $routeResult = RouteResult::fromRoute($route);
         $this->request->method('getAttribute')->willReturn($routeResult);
         $this->request->method('getMethod')->willReturn(RequestMethodInterface::METHOD_GET);
         $this->handler->method('handle')->willReturn($this->response);
@@ -252,16 +239,13 @@ class DeprecationMiddlewareTest extends TestCase
             }
         };
 
-        $routeResult           = $this->createStub(RouteResult::class);
-        $route                 = $this->createStub(Route::class);
         $lazyLoadingMiddleware = new LazyLoadingMiddleware(
             $this->createStub(MiddlewareContainer::class),
             $handler::class,
         );
 
-        $route->method('getMiddleware')->willReturn($lazyLoadingMiddleware);
-        $routeResult->method('isFailure')->willReturn(false);
-        $routeResult->method('getMatchedRoute')->willReturn($route);
+        $route       = new Route('/test', $lazyLoadingMiddleware, [RequestMethodInterface::METHOD_GET]);
+        $routeResult = RouteResult::fromRoute($route);
         $this->request->method('getAttribute')->willReturn($routeResult);
         $this->request->method('getMethod')->willReturn(RequestMethodInterface::METHOD_GET);
         $this->handler->method('handle')->willReturn($this->response);
@@ -353,16 +337,13 @@ class DeprecationMiddlewareTest extends TestCase
      */
     private function routeRequestTo(RequestHandlerInterface $deprecated): void
     {
-        $routeResult           = $this->createStub(RouteResult::class);
-        $route                 = $this->createStub(Route::class);
         $lazyLoadingMiddleware = new LazyLoadingMiddleware(
             $this->createStub(MiddlewareContainer::class),
             $deprecated::class,
         );
 
-        $route->method('getMiddleware')->willReturn($lazyLoadingMiddleware);
-        $routeResult->method('isFailure')->willReturn(false);
-        $routeResult->method('getMatchedRoute')->willReturn($route);
+        $route       = new Route('/test', $lazyLoadingMiddleware, [RequestMethodInterface::METHOD_GET]);
+        $routeResult = RouteResult::fromRoute($route);
         $this->request->method('getAttribute')->willReturn($routeResult);
         $this->request->method('getMethod')->willReturn(RequestMethodInterface::METHOD_GET);
         $this->handler->method('handle')->willReturn($this->response);
