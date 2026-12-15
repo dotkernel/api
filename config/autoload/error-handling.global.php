@@ -3,10 +3,15 @@
 declare(strict_types=1);
 
 use Api\App\Service\ErrorReportServiceInterface;
-use Dot\Log\Formatter\Json;
+use Dot\Log\Factory\LoggerFactory;
 use Dot\Log\Logger;
 
 return [
+    'dependencies'     => [
+        'factories' => [
+            'dot-log.default_logger' => LoggerFactory::class,
+        ],
+    ],
     'dot-errorhandler' => [
         'loggerEnabled' => true,
         'logger'        => 'dot-log.default_logger',
@@ -16,21 +21,21 @@ return [
             'default_logger' => [
                 'writers' => [
                     'FileWriter' => [
-                        'name'     => 'stream',
-                        'priority' => Logger::ALERT,
-                        'options'  => [
+                        'name'    => 'stream',
+                        'level'   => Logger::ALERT,
+                        'options' => [
                             'stream'    => __DIR__ . '/../../log/error-log-{Y}-{m}-{d}.log',
                             'filters'   => [
                                 'allMessages' => [
-                                    'name'    => 'priority',
+                                    'name'    => 'level',
                                     'options' => [
                                         'operator' => '>=',
-                                        'priority' => Logger::EMERG,
+                                        'level'    => Logger::EMERG,
                                     ],
                                 ],
                             ],
                             'formatter' => [
-                                'name' => Json::class,
+                                'name' => 'json',
                             ],
                         ],
                     ],

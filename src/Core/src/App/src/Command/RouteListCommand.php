@@ -25,13 +25,12 @@ use function str_replace;
 use const STR_PAD_LEFT;
 
 #[AsCommand(
-    name: 'route:list',
-    description: 'List application routes',
+    name: self::DEFAULT_NAME,
+    description: 'List application routes.',
 )]
 class RouteListCommand extends Command
 {
-    /** @var string $defaultName */
-    public static $defaultName = 'route:list';
+    public const string DEFAULT_NAME = 'route:list';
 
     #[Inject(
         Application::class,
@@ -39,14 +38,12 @@ class RouteListCommand extends Command
     public function __construct(
         protected Application $application,
     ) {
-        parent::__construct(self::$defaultName);
+        parent::__construct();
     }
 
     protected function configure(): void
     {
         $this
-            ->setName(self::$defaultName)
-            ->setDescription('List application routes.')
             ->addUsage('[-i|--name[=NAME]] [-p|--path[=PATH]] [-m|--method[=METHOD]]')
             ->addOption('name', 'i', InputOption::VALUE_OPTIONAL, 'Filter routes by name')
             ->addOption('path', 'p', InputOption::VALUE_OPTIONAL, 'Filter routes by path')

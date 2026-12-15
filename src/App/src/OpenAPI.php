@@ -79,7 +79,7 @@ use OpenApi\Attributes as OA;
 #[OA\Schema(
     schema: 'HomeMessage',
     properties: [
-        new OA\Property(property: 'message', type: 'string', default: 'Dotkernel API version 7'),
+        new OA\Property(property: 'message', type: 'string', default: 'Dotkernel API version 8'),
     ],
     type: 'object',
 )]

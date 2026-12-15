@@ -23,8 +23,6 @@ use Dot\Cache\Adapter\FilesystemAdapter;
 use Dot\DependencyInjection\Factory\AttributedServiceFactory;
 use Dot\ErrorHandler\ErrorHandlerInterface;
 use Dot\ErrorHandler\LogErrorHandler;
-use Dot\Mail\Factory\MailOptionsAbstractFactory;
-use Dot\Mail\Factory\MailServiceAbstractFactory;
 use Dot\Mail\Service\MailService as DotMailService;
 use Mezzio\Application;
 use Roave\PsrContainerDoctrine\EntityManagerFactory;
@@ -119,8 +117,6 @@ class ConfigProvider
             ],
             'factories'  => [
                 'doctrine.entity_manager.orm_default' => EntityManagerFactory::class,
-                'dot-mail.options.default'            => MailOptionsAbstractFactory::class,
-                'dot-mail.service.default'            => MailServiceAbstractFactory::class,
                 EntityListenerResolver::class         => EntityListenerResolverFactory::class,
                 MailService::class                    => AttributedServiceFactory::class,
                 RouteListCommand::class               => AttributedServiceFactory::class,

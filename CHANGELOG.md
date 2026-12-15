@@ -1,5 +1,48 @@
 # Changelog
 
+## 8.0.0 - TBD
+
+### Changed
+
+* Bumped the minimum PHP version to 8.4; supported versions are 8.4 and 8.5 by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* Bumped `dotkernel/dot-cache` to `^5.0`, `dotkernel/dot-cli` to `^4.0`, `dotkernel/dot-data-fixtures` to `^2.0`, `dotkernel/dot-dependency-injection` to `^2.0`, `dotkernel/dot-errorhandler` to `^6.0`, `dotkernel/dot-mail` to `^6.0`, `dotkernel/dot-response-header` to `^4.0` and `dotkernel/dot-router` to `^2.0` by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* Bumped `symfony/filesystem`, `symfony/var-exporter` and `symfony/var-dumper` to `^8.2`, `zircote/swagger-php` to `^7.15`, `roave/psr-container-doctrine` to `^6.3` and `dotkernel/dot-maker` to `^3.0` by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* The error logger uses `dotkernel/dot-log` 6: `dot-log.default_logger` is registered with `LoggerFactory`, and the filter and the writer use `level` by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* `MailService` and `config/cli-config.php` use `Psr\Log\LoggerInterface` by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* The mail services are registered by `dotkernel/dot-mail`; the mail configuration uses the `dot_mail.services` layout by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* `bin/generate-openapi.php` builds in classic mode for `zircote/swagger-php` 7 by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* The CLI commands store their name in `public const string DEFAULT_NAME` and use it in `#[AsCommand]` by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* PHPUnit fails on deprecations, notices, warnings and risky tests by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* GitHub workflows run PHP 8.4 and 8.5, code coverage runs on PHP 8.5 only, and the Qodana workflow runs on `8.0` by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* Moved the authentication configuration to `config/autoload/authentication.global.php` by [@bidi47](https://github.com/bidi47) in [#577](https://github.com/dotkernel/api/pull/577)
+* Added the Doctrine cache and the persistent connection settings to `config/autoload/local.php.dist` by [@bidi47](https://github.com/bidi47) in [#584](https://github.com/dotkernel/api/pull/584)
+* Issue [#597](https://github.com/dotkernel/api/issues/597): Improved the PHPStan `tmpDir` configuration and removed an unnecessary `RouteResult` from the tests by [@OStefan2001](https://github.com/OStefan2001) in [#598](https://github.com/dotkernel/api/pull/598)
+* Update dependency `boundwize/structarmed` to `^0.20.0`, `^0.21.0` and `^0.22.0` by [@renovate\[bot\]](https://github.com/apps/renovate) in [#579](https://github.com/dotkernel/api/pull/579), [#580](https://github.com/dotkernel/api/pull/580) and [#590](https://github.com/dotkernel/api/pull/590)
+* Update `JetBrains/qodana-action` action to `v2026.2.4`, `v2026.3.1` and `v2026.3.2` by [@renovate\[bot\]](https://github.com/apps/renovate) in [#587](https://github.com/dotkernel/api/pull/587), [#589](https://github.com/dotkernel/api/pull/589) and [#595](https://github.com/dotkernel/api/pull/595)
+
+### Added
+
+* `dotkernel/dot-log`, `laminas/laminas-diactoros` and `psr/log` as direct requirements by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* Tests for the logger and mail services in the container, the mail failure path, the OpenAPI build and the avatar upload folder by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+
+### Deprecated
+
+* Nothing
+
+### Removed
+
+* Support for PHP 8.3 by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* The `dot-mail` abstract factory registrations from `Core\App\ConfigProvider` by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* `Dot\Log\ConfigProvider` from `config/config.php`; it registers nothing in `dotkernel/dot-log` 6 by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* The static `$defaultName` property of `AdminCreateCommand`, `RouteListCommand` and `TokenGenerateCommand`; use `DEFAULT_NAME` by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+
+### Fixed
+
+* Issue [#585](https://github.com/dotkernel/api/issues/585): `OAuthAccessToken::$userId` column length is now 191 by [@Howriq](https://github.com/Howriq) in [#586](https://github.com/dotkernel/api/pull/586)
+* Saving an avatar failed with a `TypeError` when `public/uploads/user` did not exist; the folder is now created by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* README names `config/autoload/mail.local.php` as the mail configuration file by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+* The Qodana workflow used an empty cache key by [@bidi47](https://github.com/bidi47) in [#TBD](https://github.com/dotkernel/api/pull/TBD)
+
 ## 7.2.0 - 2026-10-22
 
 ### Changed

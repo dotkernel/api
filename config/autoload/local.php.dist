@@ -39,7 +39,7 @@ $databases = [
 return [
     'application'         => [
         'name'       => 'Dotkernel API',
-        'version'    => 7.0,
+        'version'    => 8.0,
         'url'        => $baseUrl,
         'versioning' => [
             'documentation_url' => 'https://docs.dotkernel.org/api-documentation/v7/tutorials/api-evolution/',
@@ -73,7 +73,7 @@ return [
     'uploads'             => [
         'user' => [
             'url'  => $baseUrl . '/uploads/user',
-            'path' => realpath(__DIR__ . '/../../public/uploads/user'),
+            'path' => __DIR__ . '/../../public/uploads/user',
         ],
     ],
     'userAnonymizeAppend' => '',
