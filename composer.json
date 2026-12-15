@@ -119,7 +119,8 @@
         }
     },
     "conflict": {
-        "dotkernel/dot-maker": "<2.0"
+        "dotkernel/dot-maker": "<2.0",
+        "league/event": "<3.0.3"
     },
     "scripts": {
         "check": [
