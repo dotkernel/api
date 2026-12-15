@@ -19,6 +19,7 @@ declare(strict_types=1);
 use Api\App\Helper\OpenApiServers;
 use OpenApi\Attributes as OA;
 use OpenApi\Builder;
+use OpenApi\Builder\Mode;
 use OpenApi\Generator;
 use OpenApi\Undefined;
 use OpenApi\Utils\SourceFinder;
@@ -65,7 +66,13 @@ if (! is_dir($outputDirectory)) {
  */
 $excludedTags = array_values($documentConfig['exclude_tags'] ?? []);
 
-$builder = (new Builder())->addSource(new SourceFinder(SOURCE_PATHS));
+// swagger-php 7 builds in hybrid mode by default, where Result::openApi() is null. This script
+// changes the classic OpenApi object, so it builds in classic mode.
+// TODO: before zircote/swagger-php 8, give the root with Builder::withDocument() and read
+// Result::specification(), because Mode is deprecated since 7.0 and removed in 8.0.
+$builder = (new Builder())
+    ->setMode(Mode::CLASSIC)
+    ->addSource(new SourceFinder(SOURCE_PATHS));
 
 if (isset($documentConfig['openapi_version'])) {
     $builder->setVersion($documentConfig['openapi_version']);

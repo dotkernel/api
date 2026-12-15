@@ -12,9 +12,9 @@ return [
         'version'  => '1.0.0',
         'name'     => 'Dotkernel CLI',
         'commands' => [
-            RouteListCommand::$defaultName     => RouteListCommand::class,
-            AdminCreateCommand::$defaultName   => AdminCreateCommand::class,
-            TokenGenerateCommand::$defaultName => TokenGenerateCommand::class,
+            RouteListCommand::DEFAULT_NAME     => RouteListCommand::class,
+            AdminCreateCommand::DEFAULT_NAME   => AdminCreateCommand::class,
+            TokenGenerateCommand::DEFAULT_NAME => TokenGenerateCommand::class,
         ],
     ],
     FileLockerInterface::class => [

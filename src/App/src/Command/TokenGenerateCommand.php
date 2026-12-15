@@ -19,13 +19,13 @@ use function sprintf;
 use const PHP_EOL;
 
 #[AsCommand(
-    name: 'token:generate',
+    name: self::DEFAULT_NAME,
     description: 'Generic token generator.',
 )]
 class TokenGenerateCommand extends Command
 {
-    /** @var string $defaultName */
-    public static $defaultName         = 'token:generate';
+    public const string DEFAULT_NAME = 'token:generate';
+
     private string $typeErrorReporting = 'error-reporting';
 
     #[Inject(
@@ -34,14 +34,12 @@ class TokenGenerateCommand extends Command
     public function __construct(
         protected ErrorReportServiceInterface $errorReportService,
     ) {
-        parent::__construct(self::$defaultName);
+        parent::__construct();
     }
 
     protected function configure(): void
     {
         $this
-            ->setName(self::$defaultName)
-            ->setDescription('Generic token generator.')
             ->addArgument('type', InputArgument::REQUIRED, 'The type of token to be generated.')
             ->addUsage($this->typeErrorReporting)
             ->setHelp(

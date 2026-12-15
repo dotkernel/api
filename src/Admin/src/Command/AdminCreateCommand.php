@@ -30,13 +30,12 @@ use function trim;
 use const PHP_EOL;
 
 #[AsCommand(
-    name: 'admin:create',
+    name: self::DEFAULT_NAME,
     description: 'Create admin account.',
 )]
 class AdminCreateCommand extends Command
 {
-    /** @var string $defaultName */
-    public static $defaultName = 'admin:create';
+    public const string DEFAULT_NAME = 'admin:create';
 
     #[Inject(
         AdminServiceInterface::class,
@@ -46,14 +45,12 @@ class AdminCreateCommand extends Command
         protected AdminServiceInterface $adminService,
         protected AdminRoleServiceInterface $adminRoleService,
     ) {
-        parent::__construct(self::$defaultName);
+        parent::__construct();
     }
 
     protected function configure(): void
     {
         $this
-            ->setName(self::$defaultName)
-            ->setDescription('Create admin account.')
             ->addUsage('-i myIdentity -p myPassword -f myFirstName -l myLastName')
             ->addUsage('--identity myIdentity --password myPassword --firstName myFirstName --lastName myLastName')
             ->addUsage('--identity=myIdentity --password=myPassword --firstName=myFirstName --lastName=myLastName')
