@@ -82,7 +82,7 @@
         "psr/log": "^3.0.2",
         "ramsey/uuid": "^4.10.0",
         "ramsey/uuid-doctrine": "^2.1.0",
-        "roave/psr-container-doctrine": "^6.3.0",
+        "roave/psr-container-doctrine": "^6.0.0",
         "symfony/filesystem": "^8.2.1",
         "symfony/var-exporter": "^8.2.0",
         "zircote/swagger-php": "^7.15.0"
