@@ -37,7 +37,6 @@ $aggregator = new Laminas\ConfigAggregator\ConfigAggregator([
 
     // DK packages
     Dot\Cli\ConfigProvider::class,
-    Dot\Log\ConfigProvider::class,
     Dot\ErrorHandler\ConfigProvider::class,
     Dot\DependencyInjection\ConfigProvider::class,
     Dot\ResponseHeader\ConfigProvider::class,

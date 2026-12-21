@@ -109,7 +109,7 @@ class UserAvatarService implements UserAvatarServiceInterface
     protected function ensureDirectoryExists(string $path): void
     {
         if (! file_exists($path)) {
-            mkdir($path, 0755);
+            mkdir($path, 0755, true);
         }
     }
 

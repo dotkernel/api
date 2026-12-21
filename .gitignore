@@ -41,3 +41,6 @@ composer.lock
 .phpcs-cache
 
 public/openapi.yaml
+
+# Copied from vendor/dotkernel/dot-mail by bin/composer-post-install-script.php
+config/autoload/mail.local.php.dist
